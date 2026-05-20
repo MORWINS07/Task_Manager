@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel intro">
+        <div>
+          <p class="eyebrow">FastAPI Task Manager</p>
+          <h1>Tasks, login, and ownership in one simple app.</h1>
+        </div>
+        <button id="logoutButton" class="secondary hidden" type="button">Logout</button>
+      </section>
+
+      <section id="message" class="message hidden" role="status"></section>
+
+      <section id="authSection" class="grid two">
+        <form id="registerForm" class="panel form-card">
+          <h2>Register</h2>
+          <label>
+            Username
+            <input name="username" autocomplete="username" required minlength="3" />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="new-password" required minlength="6" />
+          </label>
+          <button type="submit">Create account</button>
+        </form>
+
+        <form id="loginForm" class="panel form-card">
+          <h2>Login</h2>
+          <label>
+            Username
+            <input name="username" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button type="submit">Login</button>
+        </form>
+      </section>
+
+      <section id="taskSection" class="hidden">
+        <div class="grid two">
+          <form id="taskForm" class="panel form-card">
+            <h2>Create task</h2>
+            <label>
+              Title
+              <input name="title" required maxlength="200" />
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="4" maxlength="2000"></textarea>
+            </label>
+            <button type="submit">Add task</button>
+          </form>
+
+          <div class="panel controls">
+            <h2>Filters</h2>
+            <label>
+              Status
+              <select id="completedFilter">
+                <option value="">All tasks</option>
+                <option value="false">Open</option>
+                <option value="true">Completed</option>
+              </select>
+            </label>
+            <label>
+              Page size
+              <input id="limitInput" type="number" min="1" max="100" value="10" />
+            </label>
+            <div class="button-row">
+              <button id="previousButton" class="secondary" type="button">Previous</button>
+              <button id="nextButton" class="secondary" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="panel task-list-panel">
+          <div class="list-heading">
+            <h2>Your tasks</h2>
+            <button id="refreshButton" class="secondary" type="button">Refresh</button>
+          </div>
+          <div id="tasks" class="tasks"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
