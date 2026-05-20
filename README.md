@@ -160,5 +160,5 @@ For production, use a strong `SECRET_KEY` and PostgreSQL so data survives app re
 
 ## Submission Links
 
-- GitHub repository: add after publishing
-- Live deployment: add after deployment
+- GitHub repository: https://github.com/MORWINS07/Task_Manager
+- Live deployment: https://fastapi-task-manager-mwqh.onrender.com/
